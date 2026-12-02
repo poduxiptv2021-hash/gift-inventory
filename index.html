@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="en"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
@@ -164,7 +163,7 @@
       background-color: #ffffff !important;
     }
 
-    /* Standardized focus state for ALL inputs (brand red) */
+    /* Standardized focus state for ALL inputs */
     .field input:focus, 
     .field select:focus, 
     .field textarea:focus { 
@@ -180,26 +179,36 @@
     .gift-option:hover { border-color: #4E8C08; }
     .gift-option.selected { border: 2px solid #4E8C08; background: rgba(102, 174, 10, 0.06); }
     .gift-option-top { display:flex; flex-direction:column; width: 100%; text-align: left; }
+
+    /* Full Image Fit + Hover Preview */
     .gift-thumb {
-  width: 100%;
-  height: 210px;
-  background: #F3F6F0;
-  padding: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  flex-shrink: 0;
-  border-bottom: 1px solid #e2e2e2;
-}
+      position: relative;
+      width: 100%;
+      height: 215px;
+      background: #F3F6F0;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      border-bottom: 1px solid #e2e2e2;
+    }
     .gift-thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      display: block;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .gift-option:hover .gift-thumb img {
+      transform: scale(1.07);
+    }
+
     .gift-option-text { display:flex; flex-direction:column; font-size:13px; padding: 16px; }
     .gift-option-text strong { font-family: 'Montserrat', sans-serif; text-transform: uppercase; font-size: 13px; letter-spacing: 0.02em; line-height: 1.4; }
-   .gift-qty-input { display: block !important; padding: 0 16px 16px 16px; }
+    .gift-qty-input { display: block !important; padding: 0 16px 16px 16px; }
 
     /* Quantity input specific styling */
     .gift-option.selected .gift-qty-input input.gift-qty-input-field { 
@@ -210,7 +219,7 @@
       outline: none; 
     }
     
-    /* Quantity input focus state (Standardized to Brand Red) */
+    /* Quantity input focus state */
     .gift-option.selected .gift-qty-input input.gift-qty-input-field:focus {
       border-color: #66AE0A !important;
       box-shadow: 0 0 0 4px rgba(102, 174, 10, 0.2) !important;
@@ -237,8 +246,85 @@
     .admin-tab.logout { margin-left:auto; border-bottom:none; color: #ba1a1a; }
 
     .gift-grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap:24px; }
-    .gift-card-img { height:180px; background: #f5f3f3; display:flex; align-items:center; justify-content:center; overflow: hidden; }
-    .gift-card-img img { width:100%; height:100%; object-fit: cover; }
+    .gift-card-img { position: relative; height:215px; background: #F3F6F0; padding: 8px; display:flex; align-items:center; justify-content:center; overflow: hidden; }
+    .gift-card-img img { width:100%; height:100%; object-fit: contain; object-position: center; display: block; transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+    .inventory-card:hover .gift-card-img img { transform: scale(1.07); }
+
+    /* Subtle hover zoom pill & preview trigger */
+    .img-zoom-badge {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(0, 21, 62, 0.78);
+      color: #ffffff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      pointer-events: auto;
+      cursor: zoom-in;
+      z-index: 2;
+    }
+    .gift-card-img:hover .img-zoom-badge,
+    .gift-thumb:hover .img-zoom-badge {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Floating hover / click lightbox preview */
+    #image-hover-preview {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(0, 21, 62, 0.72);
+      backdrop-filter: blur(4px);
+    }
+    #image-hover-preview.active { display: flex; }
+    .image-preview-box {
+      position: relative;
+      max-width: min(760px, 92vw);
+      max-height: 88vh;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 24px 60px rgba(0, 21, 62, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .image-preview-box img {
+      max-width: 100%;
+      max-height: 74vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #F3F6F0;
+    }
+    .image-preview-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: #00153E;
+    }
+
     .gift-card-body { padding:20px 0; }
     .gift-card-top { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom: 4px; }
     .gift-card-top strong { font-family: 'Montserrat', sans-serif; text-transform: uppercase; font-size: 14px; letter-spacing: 0.02em; }
@@ -268,11 +354,8 @@
       .form-grid, .stat-row, .chart-row { grid-template-columns: 1fr; }
       .topnav { gap: 16px; }
     }
-  
 
-    /* ------------------------------------------------------------------ */
-    /* v6 visual consistency pass                                         */
-    /* ------------------------------------------------------------------ */
+    /* v6 visual consistency pass */
     :root {
       --page-bg: #f7f7f6;
       --surface: #ffffff;
@@ -464,7 +547,7 @@
     .gift-option:hover { border-color: var(--line-strong) !important; }
     .gift-option.selected { border: 2px solid #000 !important; }
     .gift-option.selected .gift-option-body { padding: 19px; }
-    .gift-option-img { aspect-ratio: 16 / 10; height: auto; object-fit: cover; }
+    .gift-option-img { aspect-ratio: 16 / 10; height: auto; object-fit: contain; }
     .gift-option-body { padding: 20px; }
 
     .order-summary-table th, .order-summary-table td { vertical-align: middle; }
@@ -476,12 +559,6 @@
     .toast { min-width: 280px; max-width: 420px; padding: 14px 16px; border-radius: 6px; box-shadow: 0 12px 32px rgba(0,0,0,.16); }
     #modal-root { padding: 24px; background: rgba(13,14,13,.48); }
     #modal-root > * { max-height: calc(100vh - 48px); overflow-y: auto; }
-
-    /* Login cards */
-    .main-area > .max-w-5xl { max-width: 960px; }
-    .main-area > .max-w-5xl .card { min-height: 330px; padding: 34px !important; }
-    .main-area > .max-w-5xl .card h2 { margin: 0 0 12px; }
-    .main-area > .max-w-5xl .card p { line-height: 1.6; }
 
     @media (max-width: 900px) {
       .topbar { padding: 0 24px; }
@@ -497,8 +574,6 @@
       .nav-pill { min-height: 36px; padding: 0 11px; }
       .main-area { padding: 28px 16px 44px; }
       .sheet { padding: 22px 18px; }
-      .main-area > .max-w-5xl { padding-top: 16px !important; }
-      .main-area > .max-w-5xl .card { min-height: 0; padding: 24px !important; }
       .admin-tabs { margin-bottom: 18px; padding: 0; }
       .admin-tab { padding: 0 12px; }
       .stat-card, .chart-card { padding: 20px; }
@@ -509,44 +584,9 @@
       #modal-root > * { max-height: calc(100vh - 24px); }
     }
 
-
-    /* v7 viewport and layout stability fixes */
     html { overflow-y: scroll; scrollbar-gutter: stable; }
-    body.login-page { overflow: hidden; }
-    body.login-page .main-area {
-      height: calc(100dvh - 72px);
-      min-height: 0;
-      padding-top: 20px;
-      padding-bottom: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-    body.login-page .main-area > .max-w-5xl {
-      width: 100%;
-      max-width: 920px;
-      padding-top: 0 !important;
-    }
-    body.login-page .main-area > .max-w-5xl > .text-center { margin-bottom: 22px !important; }
-    body.login-page .main-area > .max-w-5xl .brand-mark { margin-bottom: 14px !important; }
-    body.login-page .main-area > .max-w-5xl h1 { font-size: clamp(25px, 3.4vh, 34px); margin-bottom: 8px !important; }
-    body.login-page .main-area > .max-w-5xl .card { min-height: 260px; padding: 26px !important; }
-    body.login-page .main-area > .max-w-5xl .card .mb-6 { margin-bottom: 16px !important; }
-    body.login-page .main-area > .max-w-5xl .card .mb-8 { margin-bottom: 20px !important; }
-    @media (max-height: 720px) and (min-width: 641px) {
-      body.login-page .main-area { padding-top: 12px; padding-bottom: 12px; }
-      body.login-page .main-area > .max-w-5xl > .text-center { margin-bottom: 14px !important; }
-      body.login-page .main-area > .max-w-5xl .card { min-height: 225px; padding: 20px !important; }
-      body.login-page .main-area > .max-w-5xl .card p { line-height: 1.4; }
-    }
-    @media (max-width: 640px) {
-      body.login-page { overflow-y: auto; }
-      body.login-page .main-area { height: auto; min-height: calc(100dvh - 66px); overflow: visible; align-items: flex-start; }
-    }
 
-
-    /* v8: make sign-out actions clearly distinguishable */
+    /* Sign-out actions */
     #global-logout,
     #logout-btn,
     .admin-tab.logout {
@@ -556,10 +596,7 @@
       border-radius: 6px !important;
       font-weight: 700 !important;
     }
-    #global-logout {
-      padding-left: 14px !important;
-      padding-right: 14px !important;
-    }
+    #global-logout { padding-left: 14px !important; padding-right: 14px !important; }
     #logout-btn,
     .admin-tab.logout {
       min-height: 36px !important;
@@ -587,11 +624,9 @@
     }
 
     [hidden] { display: none !important; }
-
     [data-login-role]:disabled { opacity: .65; cursor: wait; transform: none !important; }
 
-
-    /* v24: subtle separation for individual request records */
+    /* Request cards */
     .request-card {
       background: #ffffff !important;
       border: 2px solid #c8cdd1 !important;
@@ -615,98 +650,55 @@
       .request-card { padding: 18px !important; }
     }
 
+    .user-request-card { border-color: #B9D99A !important; }
+    .user-request-card:hover { border-color: #8DC24F !important; }
 
-    /* v28: light-green border applies only to User My Requests cards */
-    .user-request-card {
-      border-color: #B9D99A !important;
-    }
-    .user-request-card:hover {
-      border-color: #8DC24F !important;
-    }
-
-
-    /* v29: dedicated landing page branding */
-    body.login-page .topbar {
-      display: none !important;
-    }
-    body.login-page .main-area {
-      height: 100dvh !important;
-      min-height: 100dvh !important;
-    }
-    .landing-phb-logo {
-      display: block;
-      width: auto;
-      height: 64px;
-      margin: 0 auto 20px;
-      object-fit: contain;
-    }
-    @media (max-height: 720px) and (min-width: 641px) {
-      .landing-phb-logo {
-        height: 50px;
-        margin-bottom: 12px;
-      }
-    }
-    @media (max-width: 640px) {
-      body.login-page .main-area {
-        min-height: 100dvh !important;
-      }
-      .landing-phb-logo {
-        height: 52px;
-        margin-bottom: 16px;
-      }
-    }
-
-
-    /* v31: modern My Requests view, scoped to User portal only */
-    .my-requests-view {
-      max-width: 1080px;
-      margin: 0 auto;
-    }
+    /* My Requests view */
+    .my-requests-view { max-width: 1080px; margin: 0 auto; }
     .my-requests-header {
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
       gap: 24px;
-      margin-bottom: 28px;
-      padding-bottom: 24px;
+      margin-bottom: 18px;
+      padding-bottom: 16px;
       border-bottom: 1px solid #dedfdd;
     }
-    .my-requests-header .subtext { margin-bottom: 0; }
-    .my-request-list { display: grid; gap: 16px; }
+    .my-requests-header .eyebrow { margin-bottom: 5px; }
+    .my-requests-header h1 { font-size: clamp(23px, 2.5vw, 30px); }
+    .my-requests-header .subtext { margin-top: 5px; font-size: 12px; margin-bottom: 0; }
+    .my-request-list { display: grid; gap: 10px; }
     .my-request-record {
       position: relative;
       display: grid;
-      grid-template-columns: 5px minmax(0, 1fr);
+      grid-template-columns: 4px minmax(0, 1fr);
       overflow: hidden;
       border: 1px solid #dfe2e0;
-      border-radius: 10px;
+      border-radius: 8px;
       background: #ffffff;
-      box-shadow: 0 5px 18px rgba(27, 40, 34, 0.055);
+      box-shadow: 0 3px 12px rgba(27, 40, 34, 0.045);
       transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
     }
     .my-request-record:hover {
-      transform: translateY(-2px);
+      transform: translateY(-1px);
       border-color: #bfc7c2;
-      box-shadow: 0 10px 26px rgba(27, 40, 34, 0.085);
+      box-shadow: 0 6px 17px rgba(27, 40, 34, 0.07);
     }
     .my-request-rail { background: #c89b3c; }
     .my-request-record.is-approved .my-request-rail { background: #4E8C08; }
     .my-request-record.is-issued .my-request-rail { background: #252525; }
     .my-request-record.is-closed .my-request-rail { background: #a23b4c; }
-    .my-request-main { padding: 24px 26px 22px; }
+    .my-request-main { padding: 15px 18px 14px; }
     .my-request-topline,
     .my-request-title-row {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 24px;
+      gap: 16px;
     }
-    .my-request-topline { margin-bottom: 16px; }
+    .my-request-topline { margin-bottom: 9px; }
     .my-request-date,
-    .my-request-event-date {
-      display: grid;
-      gap: 2px;
-    }
+    .my-request-event-date { display: grid; gap: 0; }
     .my-request-date span,
     .my-request-event-date span,
     .my-request-section-label,
@@ -715,7 +707,7 @@
       margin: 0;
       color: #848a86;
       font-family: 'Montserrat', sans-serif;
-      font-size: 9px;
+      font-size: 8px;
       font-weight: 700;
       letter-spacing: .12em;
       line-height: 1.3;
@@ -724,19 +716,19 @@
     .my-request-date strong,
     .my-request-event-date strong {
       color: #343835;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 600;
     }
     .my-request-status {
       display: inline-flex;
       align-items: center;
-      min-height: 28px;
-      padding: 5px 11px;
+      min-height: 24px;
+      padding: 4px 9px;
       border-radius: 999px;
       background: #fff7e7;
       color: #926711;
       font-family: 'Montserrat', sans-serif;
-      font-size: 9px;
+      font-size: 8px;
       font-weight: 700;
       letter-spacing: .08em;
       text-transform: uppercase;
@@ -746,27 +738,25 @@
     .is-closed .my-request-status { background: #f9e9ec; color: #913244; }
     .my-request-title-row { align-items: flex-end; }
     .my-request-title-row h2 {
-      margin: 5px 0 0;
+      margin: 2px 0 0;
       color: #181a19;
       font-family: 'Montserrat', sans-serif;
-      font-size: clamp(17px, 2vw, 21px);
+      font-size: clamp(15px, 1.7vw, 18px);
       font-weight: 700;
       letter-spacing: .035em;
-      line-height: 1.28;
+      line-height: 1.2;
       text-transform: uppercase;
     }
-    .my-request-event-date { min-width: 120px; text-align: right; }
+    .my-request-event-date { min-width: 105px; text-align: right; }
     .my-request-meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px 18px;
-      margin-top: 12px;
+      gap: 4px 16px;
+      margin-top: 7px;
       color: #696f6b;
-      font-size: 12px;
+      font-size: 11px;
     }
-    .my-request-meta span {
-      position: relative;
-    }
+    .my-request-meta span { position: relative; }
     .my-request-meta span:not(:last-child)::after {
       content: "";
       position: absolute;
@@ -778,52 +768,52 @@
       background: #adb2af;
     }
     .my-request-purpose {
-      margin-top: 18px;
-      padding: 14px 16px;
-      border-radius: 7px;
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 6px;
       background: #f6f7f6;
     }
     .my-request-purpose p {
-      margin: 5px 0 0;
+      margin: 2px 0 0;
       color: #353a37;
-      font-size: 13px;
-      line-height: 1.5;
+      font-size: 12px;
+      line-height: 1.35;
     }
     .my-request-items {
-      margin-top: 18px;
-      padding-top: 16px;
+      margin-top: 10px;
+      padding-top: 9px;
       border-top: 1px solid #eceeec;
     }
     .my-request-item-list {
       display: flex;
       flex-wrap: wrap;
-      gap: 9px;
-      margin-top: 10px;
+      gap: 6px;
+      margin-top: 6px;
     }
     .my-request-item {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      min-height: 36px;
-      padding: 7px 8px 7px 12px;
+      gap: 8px;
+      min-height: 30px;
+      padding: 4px 6px 4px 9px;
       border: 1px solid #d9ddda;
-      border-radius: 7px;
+      border-radius: 6px;
       background: #ffffff;
       color: #242725;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
     }
     .my-request-item strong {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 25px;
-      height: 22px;
-      padding: 0 7px;
+      min-width: 21px;
+      height: 19px;
+      padding: 0 6px;
       border-radius: 999px;
       background: #1e211f;
       color: #ffffff;
-      font-size: 10px;
+      font-size: 9px;
     }
     .my-request-empty-items { margin: 0; color: #858b87; font-size: 12px; }
     .my-requests-empty {
@@ -847,139 +837,30 @@
     .my-requests-empty h2 { margin: 0 0 6px; font-size: 16px; }
     .my-requests-empty p { margin: 0; color: #727773; font-size: 13px; }
     @media (max-width: 640px) {
-      .my-requests-header { align-items: flex-start; }
+      .my-requests-header { margin-bottom: 14px; padding-bottom: 13px; align-items: flex-start; }
       .my-requests-header .btn-primary { width: auto; }
-      .my-request-main { padding: 20px 18px 18px; }
-      .my-request-title-row { align-items: flex-start; }
+      .my-request-main { padding: 14px 13px 13px; }
+      .my-request-topline { margin-bottom: 8px; }
+      .my-request-title-row { flex-direction: column; gap: 7px; }
       .my-request-event-date { min-width: 0; text-align: left; }
-      .my-request-title-row,
-      .my-request-topline { gap: 14px; }
+      .my-request-purpose { margin-top: 9px; }
+      .my-request-items { margin-top: 9px; }
       .my-request-meta span::after { display: none; }
       .my-request-item { width: 100%; justify-content: space-between; }
     }
 
+    .workflow-note{display:flex;gap:10px;align-items:center;margin-bottom:18px;padding:10px 12px;border:1px solid #e6d59d;background:#fffaf0;border-radius:7px;font-size:11px;color:#67562e}.workflow-note strong{text-transform:uppercase;letter-spacing:.08em;font-size:9px}.admin-workflow-card{padding:20px;border:1px solid #dfe2e0;border-radius:9px;background:#fff;box-shadow:0 3px 12px rgba(24,39,52,.045)}.admin-workflow-head{display:flex;justify-content:space-between;gap:20px}.admin-workflow-head h3{margin:3px 0 4px;font-size:17px;text-transform:uppercase}.admin-workflow-head p{margin:0;color:#707571;font-size:11px}.workflow-status{display:inline-flex;align-items:center;height:27px;padding:0 10px;border:1px solid;border-radius:999px;font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}.workflow-item-grid{display:grid;gap:7px;margin-top:15px}.workflow-item-row{display:grid;grid-template-columns:minmax(180px,1fr) repeat(3,auto);gap:16px;align-items:center;padding:10px 12px;background:#f7f8f7;border-radius:6px;font-size:11px}.workflow-item-row strong{font-size:12px}.workflow-item-row span{color:#747a76}.workflow-item-row b{color:#191b1a}.workflow-details{margin-top:12px;border-top:1px solid #eceeec;padding-top:10px}.workflow-details summary{cursor:pointer;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.1em}.workflow-timeline{display:grid;gap:0;margin-top:12px}.workflow-timeline-item{position:relative;display:grid;grid-template-columns:16px 1fr;gap:9px;padding-bottom:13px}.workflow-timeline-item:not(:last-child)::before{content:"";position:absolute;left:5px;top:10px;bottom:0;width:1px;background:#d2d7d3}.workflow-dot{width:11px;height:11px;border-radius:50%;background:#abb3ad;border:3px solid #fff;box-shadow:0 0 0 1px #abb3ad}.workflow-timeline-item.current .workflow-dot{background:#4E8C08;box-shadow:0 0 0 1px #4E8C08}.workflow-timeline-item strong{font-size:11px}.workflow-timeline-item p,.workflow-timeline-item small{margin:1px 0 0;color:#777d79;font-size:10px}.workflow-actions{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:12px}.workflow-wait{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#956b19}.workflow-modal{width:min(860px,100%);max-height:90vh;overflow:auto;margin:auto;padding:26px;background:#fff;border-radius:10px;box-shadow:0 24px 70px rgba(0,0,0,.22)}.workflow-modal-head{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}.workflow-modal-head h2{margin:3px 0 0}.workflow-modal-copy{margin:12px 0 18px;color:#686e6a;font-size:12px}.modal-item-list{display:grid;gap:9px;margin-bottom:18px}.modal-item-row{display:grid;grid-template-columns:minmax(220px,1fr) 90px minmax(180px,1fr);gap:10px;align-items:center;padding:11px;background:#f5f6f5;border-radius:7px}.modal-item-row div{display:grid}.modal-item-row small{color:#747a76;font-size:10px}.modal-item-row input{min-height:38px!important}.inventory-low-stock{border-color:#d4a53d!important;background:#fffaf0!important}@media(max-width:720px){.workflow-item-row{grid-template-columns:1fr 1fr}.workflow-item-row strong{grid-column:1/-1}.admin-workflow-head{flex-direction:column}.workflow-actions{justify-content:flex-start;flex-wrap:wrap}.modal-item-row{grid-template-columns:1fr}.workflow-note{align-items:flex-start;flex-direction:column}}
 
-    /* v32: compact My Requests density, User view only */
-    .my-requests-header {
-      margin-bottom: 18px;
-      padding-bottom: 16px;
-    }
-    .my-requests-header .eyebrow { margin-bottom: 5px; }
-    .my-requests-header h1 { font-size: clamp(23px, 2.5vw, 30px); }
-    .my-requests-header .subtext { margin-top: 5px; font-size: 12px; }
-    .my-request-list { gap: 10px; }
-    .my-request-record {
-      grid-template-columns: 4px minmax(0, 1fr);
-      border-radius: 8px;
-      box-shadow: 0 3px 12px rgba(27, 40, 34, 0.045);
-    }
-    .my-request-record:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 17px rgba(27, 40, 34, 0.07);
-    }
-    .my-request-main { padding: 15px 18px 14px; }
-    .my-request-topline { margin-bottom: 9px; }
-    .my-request-topline,
-    .my-request-title-row { gap: 16px; }
-    .my-request-date,
-    .my-request-event-date { gap: 0; }
-    .my-request-date span,
-    .my-request-event-date span,
-    .my-request-section-label,
-    .my-request-purpose > span,
-    .my-request-sequence { font-size: 8px; }
-    .my-request-date strong,
-    .my-request-event-date strong { font-size: 11px; }
-    .my-request-status {
-      min-height: 24px;
-      padding: 4px 9px;
-      font-size: 8px;
-    }
-    .my-request-title-row h2 {
-      margin-top: 2px;
-      font-size: clamp(15px, 1.7vw, 18px);
-      line-height: 1.2;
-    }
-    .my-request-event-date { min-width: 105px; }
-    .my-request-meta {
-      gap: 4px 16px;
-      margin-top: 7px;
-      font-size: 11px;
-    }
-    .my-request-purpose {
-      margin-top: 10px;
-      padding: 9px 11px;
-      border-radius: 6px;
-    }
-    .my-request-purpose p {
-      margin-top: 2px;
-      font-size: 12px;
-      line-height: 1.35;
-    }
-    .my-request-items {
-      margin-top: 10px;
-      padding-top: 9px;
-    }
-    .my-request-item-list {
-      gap: 6px;
-      margin-top: 6px;
-    }
-    .my-request-item {
-      min-height: 30px;
-      gap: 8px;
-      padding: 4px 6px 4px 9px;
-      border-radius: 6px;
-      font-size: 12px;
-    }
-    .my-request-item strong {
-      min-width: 21px;
-      height: 19px;
-      padding: 0 6px;
-      font-size: 9px;
-    }
-    @media (max-width: 640px) {
-      .my-requests-header { margin-bottom: 14px; padding-bottom: 13px; }
-      .my-request-main { padding: 14px 13px 13px; }
-      .my-request-topline { margin-bottom: 8px; }
-      .my-request-title-row { flex-direction: column; gap: 7px; }
-      .my-request-event-date { min-width: 0; }
-      .my-request-purpose { margin-top: 9px; }
-      .my-request-items { margin-top: 9px; }
-    }
-
-.workflow-note{display:flex;gap:10px;align-items:center;margin-bottom:18px;padding:10px 12px;border:1px solid #e6d59d;background:#fffaf0;border-radius:7px;font-size:11px;color:#67562e}.workflow-note strong{text-transform:uppercase;letter-spacing:.08em;font-size:9px}.admin-workflow-card{padding:20px;border:1px solid #dfe2e0;border-radius:9px;background:#fff;box-shadow:0 3px 12px rgba(24,39,52,.045)}.admin-workflow-head{display:flex;justify-content:space-between;gap:20px}.admin-workflow-head h3{margin:3px 0 4px;font-size:17px;text-transform:uppercase}.admin-workflow-head p{margin:0;color:#707571;font-size:11px}.workflow-status{display:inline-flex;align-items:center;height:27px;padding:0 10px;border:1px solid;border-radius:999px;font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}.workflow-item-grid{display:grid;gap:7px;margin-top:15px}.workflow-item-row{display:grid;grid-template-columns:minmax(180px,1fr) repeat(3,auto);gap:16px;align-items:center;padding:10px 12px;background:#f7f8f7;border-radius:6px;font-size:11px}.workflow-item-row strong{font-size:12px}.workflow-item-row span{color:#747a76}.workflow-item-row b{color:#191b1a}.workflow-details{margin-top:12px;border-top:1px solid #eceeec;padding-top:10px}.workflow-details summary{cursor:pointer;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.1em}.workflow-timeline{display:grid;gap:0;margin-top:12px}.workflow-timeline-item{position:relative;display:grid;grid-template-columns:16px 1fr;gap:9px;padding-bottom:13px}.workflow-timeline-item:not(:last-child)::before{content:"";position:absolute;left:5px;top:10px;bottom:0;width:1px;background:#d2d7d3}.workflow-dot{width:11px;height:11px;border-radius:50%;background:#abb3ad;border:3px solid #fff;box-shadow:0 0 0 1px #abb3ad}.workflow-timeline-item.current .workflow-dot{background:#4E8C08;box-shadow:0 0 0 1px #4E8C08}.workflow-timeline-item strong{font-size:11px}.workflow-timeline-item p,.workflow-timeline-item small{margin:1px 0 0;color:#777d79;font-size:10px}.workflow-actions{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:12px}.workflow-wait{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#956b19}.workflow-modal{width:min(860px,100%);max-height:90vh;overflow:auto;margin:auto;padding:26px;background:#fff;border-radius:10px;box-shadow:0 24px 70px rgba(0,0,0,.22)}.workflow-modal-head{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}.workflow-modal-head h2{margin:3px 0 0}.workflow-modal-copy{margin:12px 0 18px;color:#686e6a;font-size:12px}.modal-item-list{display:grid;gap:9px;margin-bottom:18px}.modal-item-row{display:grid;grid-template-columns:minmax(220px,1fr) 90px minmax(180px,1fr);gap:10px;align-items:center;padding:11px;background:#f5f6f5;border-radius:7px}.modal-item-row div{display:grid}.modal-item-row small{color:#747a76;font-size:10px}.modal-item-row input{min-height:38px!important}.inventory-low-stock{border-color:#d4a53d!important;background:#fffaf0!important}@media(max-width:720px){.workflow-item-row{grid-template-columns:1fr 1fr}.workflow-item-row strong{grid-column:1/-1}.admin-workflow-head{flex-direction:column}.workflow-actions{justify-content:flex-start;flex-wrap:wrap}.modal-item-row{grid-template-columns:1fr}.workflow-note{align-items:flex-start;flex-direction:column}}
-
-
-    /* v38: improve secondary-description readability across the portal */
-    .modal-item-row small {
-      font-size: 12px !important;
-      line-height: 1.45 !important;
-      color: #626963 !important;
-      margin-top: 3px;
-    }
-    .workflow-item-row span {
-      font-size: 12px !important;
-      line-height: 1.4 !important;
-    }
+    .modal-item-row small { font-size: 12px !important; line-height: 1.45 !important; color: #626963 !important; margin-top: 3px; }
+    .workflow-item-row span { font-size: 12px !important; line-height: 1.4 !important; }
     .workflow-timeline-item p,
-    .workflow-timeline-item small {
-      font-size: 11px !important;
-      line-height: 1.45 !important;
-    }
+    .workflow-timeline-item small { font-size: 11px !important; line-height: 1.45 !important; }
     .inventory-card .text-xs,
     .gift-option .text-xs,
     .request-card .text-xs,
-    .admin-workflow-card .text-xs {
-      font-size: 12px !important;
-      line-height: 1.45 !important;
-    }
-    .subtext {
-      font-size: 13px !important;
-      line-height: 1.5 !important;
-    }
+    .admin-workflow-card .text-xs { font-size: 12px !important; line-height: 1.45 !important; }
+    .subtext { font-size: 13px !important; line-height: 1.5 !important; }
 
-
-    /* v39: reserved-stock visibility */
     .request-stock-summary {
       display: block;
       margin-top: 5px;
@@ -1028,8 +909,6 @@
       .inventory-stock-breakdown { grid-template-columns: 1fr; }
     }
 
-
-    /* v40: show NA until each operational stage is reached */
     .workflow-item-row .quantity-na {
       color: #9aa09c !important;
       font-size: 10px;
@@ -1037,44 +916,9 @@
       letter-spacing: .06em;
     }
 
-
-    /* v43: recipient acknowledgement and signature capture */
-    .collection-details-grid { margin-bottom: 18px; }
-    .signature-section {
-      margin: 18px 0 14px;
-      padding: 16px;
-      border: 1px solid #d9ddda;
-      border-radius: 8px;
-      background: #f7f8f7;
-    }
-    .signature-heading {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 10px;
-    }
-    .signature-heading p {
-      margin: 3px 0 0;
-      color: #6e746f;
-      font-size: 12px;
-    }
-    .signature-canvas {
-      display: block;
-      width: 100%;
-      height: 150px;
-      border: 1px solid #aeb5b0;
-      border-radius: 6px;
-      background: #ffffff;
-      cursor: crosshair;
-      touch-action: none;
-    }
-    .signature-error {
-      min-height: 18px;
-      margin: 5px 0 0;
-      color: #b42318;
-      font-size: 11px;
-      font-weight: 600;
+    .collection-details-grid {
+      margin-bottom: 18px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .collection-acknowledgement {
       display: flex;
@@ -1093,22 +937,9 @@
       accent-color: #000000;
     }
     @media (max-width: 640px) {
-      .signature-heading { flex-direction: column; }
-      .signature-heading .btn-ghost { width: auto; }
-      .signature-canvas { height: 130px; }
-    }
-
-
-    /* v44: simplified collection details */
-    .collection-details-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    @media (max-width: 640px) {
       .collection-details-grid { grid-template-columns: 1fr; }
     }
 
-
-    /* v46: User request audit trail and collection alert */
     .user-ready-notice {
       display: flex;
       align-items: center;
@@ -1120,16 +951,8 @@
       border-radius: 7px;
       background: #EEF6E4;
     }
-    .user-ready-notice strong {
-      color: #3E7406;
-      font-size: 13px;
-    }
-    .user-ready-notice p {
-      margin: 2px 0 0;
-      color: #4A6A2A;
-      font-size: 11px;
-      line-height: 1.45;
-    }
+    .user-ready-notice strong { color: #3E7406; font-size: 13px; }
+    .user-ready-notice p { margin: 2px 0 0; color: #4A6A2A; font-size: 11px; line-height: 1.45; }
     .user-ready-notice > span {
       flex-shrink: 0;
       padding: 5px 9px;
@@ -1142,67 +965,10 @@
       letter-spacing: .08em;
       text-transform: uppercase;
     }
-    .user-audit-details {
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px solid #eceeec;
-    }
-    .user-audit-details summary {
-      cursor: pointer;
-      color: #404541;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: .09em;
-      text-transform: uppercase;
-    }
-    .user-audit-timeline {
-      display: grid;
-      margin-top: 12px;
-    }
-    .user-audit-entry {
-      position: relative;
-      display: grid;
-      grid-template-columns: 15px minmax(0, 1fr);
-      gap: 9px;
-      padding-bottom: 12px;
-    }
-    .user-audit-entry:not(:last-child)::before {
-      content: "";
-      position: absolute;
-      top: 10px;
-      bottom: 0;
-      left: 5px;
-      width: 1px;
-      background: #d5d9d6;
-    }
-    .user-audit-dot {
-      width: 11px;
-      height: 11px;
-      border: 3px solid #ffffff;
-      border-radius: 50%;
-      background: #aab1ac;
-      box-shadow: 0 0 0 1px #aab1ac;
-    }
-    .user-audit-entry.current .user-audit-dot {
-      background: #4E8C08;
-      box-shadow: 0 0 0 1px #4E8C08;
-    }
-    .user-audit-entry strong { color: #2c312e; font-size: 11px; }
-    .user-audit-entry p,
-    .user-audit-entry small {
-      display: block;
-      margin: 1px 0 0;
-      color: #737a75;
-      font-size: 10px;
-      line-height: 1.4;
-    }
     @media (max-width: 640px) {
       .user-ready-notice { align-items: flex-start; flex-direction: column; }
     }
 
-
-    /* v51: purpose shown on Admin request cards */
     .admin-request-purpose {
       margin-top: 13px;
       padding: 10px 12px;
@@ -1226,8 +992,6 @@
       line-height: 1.45;
     }
 
-
-    /* v52 Phase 1: audit trail functionality deferred */
     .workflow-details,
     .user-audit-details,
     .workflow-timeline,
@@ -1235,28 +999,20 @@
       display: none !important;
     }
 
-    /* Change display from none to block so it is always shown */
-.gift-qty-input { 
-  display: block !important; 
-  padding: 0 16px 16px 16px; 
-}
+    .gift-qty-input { display: block !important; padding: 0 16px 16px 16px; }
+    .gift-qty-input input.gift-qty-input-field { 
+      height: 32px; 
+      font-size: 11px; 
+      padding: 4px 8px; 
+      border: 1px solid #4E8C08; 
+      outline: none; 
+      background-color: #ffffff !important;
+    }
+    .gift-qty-input input.gift-qty-input-field:focus {
+      border-color: #66AE0A !important;
+      box-shadow: 0 0 0 4px rgba(102, 174, 10, 0.2) !important;
+    }
 
-/* Ensure the input field styling remains clean */
-.gift-qty-input input.gift-qty-input-field { 
-  height: 32px; 
-  font-size: 11px; 
-  padding: 4px 8px; 
-  border: 1px solid #4E8C08; 
-  outline: none; 
-  background-color: #ffffff !important;
-}
-
-.gift-qty-input input.gift-qty-input-field:focus {
-  border-color: #66AE0A !important;
-  box-shadow: 0 0 0 4px rgba(102, 174, 10, 0.2) !important;
-}
-
-    /* v58: authenticated Microsoft identity fields */
     input[readonly][name="requesterName"],
     input[readonly][name="email"] {
       background: #f1f4f2 !important;
@@ -1264,16 +1020,12 @@
       cursor: not-allowed;
     }
 
-    .gift-qty-input { 
-  display: block !important; 
-  padding: 0 16px 16px 16px; 
-}
-
-.my-requests-actions{display:flex;gap:8px}.user-pending-note{display:flex;justify-content:space-between;gap:16px;margin-top:10px;padding:10px 12px;border:1px solid #e4c77d;border-radius:6px;background:#fff9e9;color:#735718;font-size:11px}.admin-collection-note{display:flex;gap:10px;align-items:center;margin-top:12px;padding:10px 12px;border:1px solid #cfd4d1;border-radius:6px;background:#f5f7f5}.admin-collection-note span{font-size:9px;font-weight:700;text-transform:uppercase}.admin-collection-note small{margin-left:auto}@media(max-width:640px){.my-requests-actions{width:100%}.my-requests-actions button{flex:1;width:auto!important}.user-pending-note,.admin-collection-note{flex-direction:column}.admin-collection-note small{margin-left:0}}
+    .my-requests-actions{display:flex;gap:8px}
+    .user-pending-note{display:flex;justify-content:space-between;gap:16px;margin-top:10px;padding:10px 12px;border:1px solid #e4c77d;border-radius:6px;background:#fff9e9;color:#735718;font-size:11px}
+    @media(max-width:640px){.my-requests-actions{width:100%}.my-requests-actions button{flex:1;width:auto!important}.user-pending-note{flex-direction:column}}
 
     /* ================================================================== */
-    /* v60: PHB corporate theme (colour + layout skin only; no logic)      */
-    /* Navy #00153E / #113756 · Green #66AE0A / #4E8C08 · Teal #10594F     */
+    /* PHB corporate theme                                                */
     /* ================================================================== */
     :root {
       --phb-navy: #00153E;
@@ -1365,7 +1117,6 @@
     .my-request-item strong { background: var(--phb-navy-2); }
     .request-card { border-color: var(--line-strong) !important; }
     .user-request-card { border-color: #B9D99A !important; }
-    .workflow-timeline-item.current .workflow-dot, .user-audit-entry.current .user-audit-dot { background: var(--phb-green-deep); box-shadow: 0 0 0 1px var(--phb-green-deep); }
 
     /* ---- Selection summary, toast, modal ---- */
     .selection-card { background: var(--phb-hero) !important; border: 0 !important; }
@@ -1377,19 +1128,19 @@
     .hover\:file\:bg-gray-800:hover::file-selector-button { background-color: var(--phb-green-dark) !important; }
     .hover\:bg-black\/5:hover { background-color: rgba(102,174,10,0.10) !important; }
 
-    /* ---- Aligned cards: stock boxes and actions line up whatever the title length ---- */
+    /* ---- Aligned cards ---- */
     .gift-grid { align-items: stretch; }
     .inventory-card { display: flex; flex-direction: column; height: 100%; border-radius: 14px; border: 1px solid var(--line) !important; box-shadow: var(--shadow); padding: 20px !important; }
-   .inventory-card .gift-card-img {
-  height: 210px;
-  border-radius: 10px;
-  background: #F3F6F0;
-  padding: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
+    .inventory-card .gift-card-img {
+      height: 215px;
+      border-radius: 10px;
+      background: #F3F6F0;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
     .inventory-card .gift-card-body { display: flex; flex-direction: column; flex: 1 1 auto; padding: 18px 0 0; }
     .inventory-card .gift-card-top { min-height: 44px; margin-bottom: 6px; gap: 10px; }
     .inventory-card .gift-card-top strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 15px; line-height: 22px; }
@@ -1405,7 +1156,6 @@
     .site-footer { margin-top: 48px; background: #ffffff; border-top: 1px solid var(--line); }
     .site-footer-inner { max-width: 1280px; margin: 0 auto; padding: 22px 40px; display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
     .site-footer-inner strong { font-family: 'Montserrat', sans-serif; color: var(--phb-navy); }
-    .site-tagline { background: linear-gradient(90deg, #00153E 0%, #00153E 26%, #006100 56%, #00A900 82%, #8BDD00 100%); color: #ffffff; text-align: center; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.3em; padding: 12px 16px; text-transform: uppercase; }
 
     /* ---- Landing page ---- */
     body.login-page { overflow-y: auto !important; }
@@ -1436,38 +1186,34 @@
     .access-desc { flex: 1; margin: 0 0 26px; color: var(--muted); font-size: 14px; line-height: 1.6; }
     .access-card.admin .btn-primary { background: var(--phb-navy-2) !important; border-color: var(--phb-navy-2) !important; }
     .access-card.admin .btn-primary:hover { background: var(--phb-navy) !important; border-color: var(--phb-navy) !important; }
-    .landing-steps { max-width: 1080px; margin: 56px auto 0; padding: 0 40px; }
-    .landing-steps > h2 { position: relative; margin: 0 0 22px; padding-left: 16px; font-size: 20px; font-weight: 800; }
-    .landing-steps > h2::before { content: ""; position: absolute; left: 0; top: 3px; width: 4px; height: 22px; border-radius: 2px; background: var(--phb-green); }
-    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .step { padding: 4px 0 4px 18px; border-left: 3px solid var(--phb-green); }
-    .step b { font-family: 'Montserrat', sans-serif; font-size: 12px; letter-spacing: 0.14em; color: var(--phb-green-deep); }
-    .step h3 { margin: 6px 0 4px; font-size: 16px; font-weight: 700; }
-    .step p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
 
     @media (max-width: 800px) {
       .landing-nav-inner { padding: 14px 20px; }
       .landing-nav-tag { display: none; }
       .landing-hero-inner { padding: 48px 20px 108px; }
       .landing-access { grid-template-columns: 1fr; padding: 0 20px; }
-      .landing-steps { padding: 0 20px; }
-      .steps-grid { grid-template-columns: 1fr; }
       .hero-tag, .my-requests-header { padding: 26px 22px; }
       .site-footer-inner { padding: 18px 20px; }
-      .site-tagline { letter-spacing: 0.16em; font-size: 10px; }
     }
-
   </style>
 </head>
 <body>
 <div id="app"></div>
 <div id="toast-root"></div>
 <div id="modal-root"></div>
+<div id="image-hover-preview" role="dialog" aria-modal="true" aria-label="Full Image Preview">
+  <div class="image-preview-box">
+    <img id="preview-img-el" src="" alt="Full gift image" />
+    <div class="image-preview-caption">
+      <span id="preview-img-title">Gift Preview</span>
+      <button type="button" id="close-image-preview" class="btn-ghost sm">Close</button>
+    </div>
+  </div>
+</div>
 <script>
     /* ---------------------------------------------------------------------- */
     /* Constants & Config                                                      */
     /* ---------------------------------------------------------------------- */
-// TEMPORARY LOCAL TEST MODE ONLY. Change to false before publishing.
 const LOCAL_TEST_MODE = false;
 
 const msalConfig = {
@@ -1480,7 +1226,6 @@ const msalConfig = {
             "https://poduxiptv2021-hash.github.io/gift-inventory/"
     }
 };
-
 
 const msalAvailable = typeof window.msal !== "undefined" && window.msal.PublicClientApplication;
 
@@ -1500,13 +1245,6 @@ const msalReady = msalInstance
   ? msalInstance.initialize()
   : Promise.reject(new Error("Microsoft Authentication Library could not be loaded."));
 
-// Using loginRedirect (full-page redirect) instead of loginPopup. Popups
-// no longer close reliably: login.microsoftonline.com now sends a
-// Cross-Origin-Opener-Policy header that permanently isolates the popup
-// from this app, and MSAL's fix for that (the "redirect bridge") requires
-// a JS bundler to set up, which a plain static HTML file doesn't have.
-// A full-page redirect has no popup to close, so it sidesteps the issue
-// entirely — this just needs to process the response on the way back.
 if (!LOCAL_TEST_MODE) msalReady.then(async () => {
     try {
         const response = await msalInstance.handleRedirectPromise();
@@ -1552,7 +1290,6 @@ const ALLOWED_USERS = [
     "nurhaliza@phb.com.my",
     "haliza@phb.com.my",
     "ccu_grp@phb.com.my",
-    "ccu_grp@phb.com.my",
     "nurulaneiza@phb.com.my",
     "amalia@phb.com.my",
     "muhammadafiqdanial@phb.com.my",
@@ -1574,8 +1311,6 @@ const ALLOWED_USERS = [
     };
 
     function normalizeStatus(value) {
-      // SharePoint Choice columns can arrive as plain text or as an object,
-      // for example { Value: "Approved" }. Extract the readable value first.
       let statusValue = value;
       if (statusValue && typeof statusValue === "object") {
         statusValue = statusValue.Value
@@ -1623,7 +1358,8 @@ const ALLOWED_USERS = [
       plus: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>',
       trash: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',
       chevron: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>',
-      refresh: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>'
+      refresh: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>',
+      zoom: '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg>'
     };
 
     /* ---------------------------------------------------------------------- */
@@ -1680,6 +1416,30 @@ const ALLOWED_USERS = [
       setTimeout(() => el.remove(), 3200);
     }
 
+    function openImagePreview(src, title) {
+      if (!src) return;
+      const overlay = document.getElementById("image-hover-preview");
+      const imgEl = document.getElementById("preview-img-el");
+      const titleEl = document.getElementById("preview-img-title");
+      if (!overlay || !imgEl || !titleEl) return;
+      imgEl.src = src;
+      titleEl.textContent = title || "Gift Preview";
+      overlay.classList.add("active");
+    }
+
+    function closeImagePreview() {
+      const overlay = document.getElementById("image-hover-preview");
+      if (overlay) overlay.classList.remove("active");
+    }
+
+    document.getElementById("close-image-preview")?.addEventListener("click", closeImagePreview);
+    document.getElementById("image-hover-preview")?.addEventListener("click", (e) => {
+      if (e.target.id === "image-hover-preview") closeImagePreview();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeImagePreview();
+    });
+
     const SEED_GIFTS = [
       { id: uid("g"), name: "Insulated Tumbler", category: "Drinkware", quantity: 42, lowStock: 10, image: "https://images.unsplash.com/photo-1574634534894-89d7576c8259?auto=format&fit=crop&q=80&w=800", createdAt: Date.now() },
       { id: uid("g"), name: "Branded Polo Shirt", category: "Apparel", quantity: 18, lowStock: 15, image: "https://images.unsplash.com/photo-1581655353564-df123a1eb820?auto=format&fit=crop&q=80&w=800", createdAt: Date.now() },
@@ -1691,7 +1451,7 @@ const ALLOWED_USERS = [
       view: "login", adminTab: "dashboard", userTab: "requests", authed: false,
       role: null, account: null,
       gifts: [], requests: [], loaded: false,
-      selectedGifts: {}, // { giftId: quantity }
+      selectedGifts: {},
       pendingImage: null,
       requestFilter: "approved", inventoryQuery: "", showGiftForm: false,
       isRefreshing: false,
@@ -1701,20 +1461,15 @@ const ALLOWED_USERS = [
     };
 
     const GET_REQUESTS_API = "https://defaultcc9afa7759004c388262c226c4c2e2.7d.environment.api.powerplatform.com/powerautomate/automations/direct/cu/04/workflows/bfed2f41e60c467d8c0c5ab927c40e8f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=fWvD-kCPeLhN94juTyuMp9npnWtFz8hJ_iep34Z9nGo";
-
     const CREATE_REQUEST_API = "https://defaultcc9afa7759004c388262c226c4c2e2.7d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/13/workflows/211263645b7143bdb3bd5e63403993d7/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=lCGZhOtIJNZVc8jG1Mmp_u4DPEaB5026hm2yyoKE6rg";
     const PREPARE_COLLECTION_API = "https://defaultcc9afa7759004c388262c226c4c2e2.7d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/12/workflows/e120cd4ac7bb407cac14b639ee8c2e5c/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=2utUcq2B_Od_RiYOrZ5Aqh0tL1BBQ3Z0u46KsIBmWp4";
     const CONFIRM_COLLECTION_API = "https://defaultcc9afa7759004c388262c226c4c2e2.7d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/09/workflows/cb1795df423f471f92e64d1b672eae4f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=uIqioeSldDcZWcUO2FlPDFq-gdGRbvvpPkI3y9YsTUM";
     const DECLINE_REQUEST_API = "https://defaultcc9afa7759004c388262c226c4c2e2.7d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/e9dea9691bbf4ad1a71f61e6e74f1271/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=P0sxcCX-KOjwQ3bhl5et6Cj-xi2pvuYiKMBdA-Byt9w";
 
-    const GET_INVENTORY_API =
-"https://defaultcc9afa7759004c388262c226c4c2e2.7d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/02/workflows/55b1aafd1f374e6397fcfd2f1c84080a/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=otP6LULBv8RIfrOUlBCrWVcjP8IbwU_qJu9Vwl7Y73k";
-
-const UPDATE_INVENTORY_API ="https://defaultcc9afa7759004c388262c226c4c2e2.7d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/14/workflows/c9194c6174884fb3973a218150356b6d/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=TWtyCcoe0-Ik_LpCrQz0ZHO0hVADltYS7_6JYJq0tBc";
-
-const ADD_INVENTORY_API ="https://defaultcc9afa7759004c388262c226c4c2e2.7d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/03/workflows/ef5522727cdb4e019632b33316b3dac2/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=lzC-t6crcoP5__eiC9sH2QucE10nQotmhpn3kfYPoxQ";
-
-const DELETE_INVENTORY_API = "https://defaultcc9afa7759004c388262c226c4c2e2.7d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/21/workflows/d62fb6ef659b45dd8b64bca3b6ff091e/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=I5UItZq7XoHKXz7WFIT5bSgZ4XOICPdRxGANBWGU1Gc";
+    const GET_INVENTORY_API = "https://defaultcc9afa7759004c388262c226c4c2e2.7d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/02/workflows/55b1aafd1f374e6397fcfd2f1c84080a/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=otP6LULBv8RIfrOUlBCrWVcjP8IbwU_qJu9Vwl7Y73k";
+    const UPDATE_INVENTORY_API = "https://defaultcc9afa7759004c388262c226c4c2e2.7d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/14/workflows/c9194c6174884fb3973a218150356b6d/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=TWtyCcoe0-Ik_LpCrQz0ZHO0hVADltYS7_6JYJq0tBc";
+    const ADD_INVENTORY_API = "https://defaultcc9afa7759004c388262c226c4c2e2.7d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/03/workflows/ef5522727cdb4e019632b33316b3dac2/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=lzC-t6crcoP5__eiC9sH2QucE10nQotmhpn3kfYPoxQ";
+    const DELETE_INVENTORY_API = "https://defaultcc9afa7759004c388262c226c4c2e2.7d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/21/workflows/d62fb6ef659b45dd8b64bca3b6ff091e/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=I5UItZq7XoHKXz7WFIT5bSgZ4XOICPdRxGANBWGU1Gc";
 
     async function loadAll() {
       if (state.isRefreshing) return;
@@ -1727,8 +1482,6 @@ const DELETE_INVENTORY_API = "https://defaultcc9afa7759004c388262c226c4c2e2.7d.e
           headers: { "Accept": "application/json" }
         });
 
-        // Read as text first because Power Automate responses can be returned
-        // as direct JSON, a JSON-encoded string, or a statusCode/body wrapper.
         const responseText = await response.text();
         if (!responseText.trim()) {
           throw new Error(`Get Requests returned an empty response (HTTP ${response.status})`);
@@ -1742,8 +1495,6 @@ const DELETE_INVENTORY_API = "https://defaultcc9afa7759004c388262c226c4c2e2.7d.e
         }
 
         let data = rawData;
-
-        // Only unwrap body when requests/items are not already at the top level.
         if (!Array.isArray(data?.requests) && data && Object.prototype.hasOwnProperty.call(data, "body")) {
           data = data.body;
           if (typeof data === "string") {
@@ -1783,8 +1534,6 @@ const DELETE_INVENTORY_API = "https://defaultcc9afa7759004c388262c226c4c2e2.7d.e
               CCDRemark: item.CCDRemark ?? item.CCDIssueRemark ?? ""
             }))
         }));
-
-        console.info("Loaded gift requests:", state.requests.length);
       } catch(e) {
         console.error("Get Requests error:", e);
         state.requests = state.requests.length > 0 ? state.requests : [];
@@ -1792,25 +1541,20 @@ const DELETE_INVENTORY_API = "https://defaultcc9afa7759004c388262c226c4c2e2.7d.e
         notify(`Requests could not be loaded: ${detail}`, "error");
       }
       
-const inventoryResponse =
-    await fetch(GET_INVENTORY_API,{
-        method:"POST"
-    });
+      const inventoryResponse = await fetch(GET_INVENTORY_API, { method:"POST" });
+      const inventoryData = await inventoryResponse.json();
 
-const inventoryData =
-    await inventoryResponse.json();
-
-state.gifts = inventoryData.map(item => ({
-    id: item.ID,                  // <--- Must be SharePoint's numeric row ID (1, 2, 3...) for updates
-    giftID: item.GiftID,          // <--- Your custom string ID ("G001")
-    name: item.GiftName,
-    category: item.Category,
-    quantity: Number(item.StockQty || 0),
-    reserved: Math.max(0, Number(item.ReservedQty || 0)),
-    lowStock: Number(item.LowStockQty || 0),
-    image: item.ImageURL || "",
-    createdAt: Date.now()
-}));
+      state.gifts = inventoryData.map(item => ({
+          id: item.ID,
+          giftID: item.GiftID,
+          name: item.GiftName,
+          category: item.Category,
+          quantity: Number(item.StockQty || 0),
+          reserved: Math.max(0, Number(item.ReservedQty || 0)),
+          lowStock: Number(item.LowStockQty || 0),
+          image: item.ImageURL || "",
+          createdAt: Date.now()
+      }));
       state.loaded = true;
       state.isRefreshing = false;
       render();
@@ -1912,7 +1656,7 @@ state.gifts = inventoryData.map(item => ({
                 Catalog
             </h3>
             <p class="text-[12px] text-gray-500 mb-6">
-                You may select multiple gift items and specify the required quantity for each selection.
+                You may select multiple gift items and specify the required quantity for each selection. Hover or click <strong>View Full</strong> to inspect the full image.
             </p>
 
             <div class="gift-picker" id="gift-picker">
@@ -1920,17 +1664,18 @@ state.gifts = inventoryData.map(item => ({
                 <div class="gift-option ${state.selectedGifts[g.id] ? "selected" : ""}" data-gift-id="${g.id}">
                   <button type="button" class="gift-option-top" data-toggle-gift="${g.id}">
                     <span class="gift-thumb">
-${g.image
-  ? `<img
-       src="${g.image}"
-       alt="${esc(g.name)}"
-       loading="lazy"
-       referrerpolicy="no-referrer"
-       onerror="this.onerror=null;this.src='https://via.placeholder.com/400x250?text=No+Image';"
-     />`
-  : `<div class="opacity-20">${ICONS.gift}</div>`
-}
-</span>
+                      ${g.image
+                        ? `<img
+                             src="${g.image}"
+                             alt="${esc(g.name)}"
+                             loading="lazy"
+                             referrerpolicy="no-referrer"
+                             onerror="this.onerror=null;this.src='https://via.placeholder.com/400x250?text=No+Image';"
+                           />
+                           <span class="img-zoom-badge" data-preview-src="${esc(g.image)}" data-preview-title="${esc(g.name)}">${ICONS.zoom} View Full</span>`
+                        : `<div class="opacity-20">${ICONS.gift}</div>`
+                      }
+                    </span>
                     <span class="gift-option-text">
                       <span class="text-[9px] font-bold text-gray-400 uppercase tracking-widest mb-1">${esc(g.category)}</span>
                       <strong>${esc(g.name)}</strong>
@@ -2096,7 +1841,6 @@ function loginViewHTML() {
         <button type="button" class="btn-primary w-full" data-login-role="admin">Login as Admin</button>
       </div>
     </section>
-  
   </div>`;
 }
 
@@ -2108,50 +1852,6 @@ function loginViewHTML() {
         </div>
         <div>${state.userTab === "new" ? requestViewHTML() : myRequestsHTML()}</div>
       </div>`;
-    }
-
-    function userRequestAuditHTML(request) {
-      const status = normalizeStatus(request.status);
-      const liveEntries = Array.isArray(state.requestAudit[request.id])
-        ? state.requestAudit[request.id]
-        : [];
-      const baselineEntries = [
-        {
-          key: "submitted",
-          title: "Request submitted",
-          date: request.submittedAt,
-          actor: request.requesterName || "Requester"
-        }
-      ];
-
-      if (status !== "pending approval") {
-        baselineEntries.push({
-          key: "approved",
-          title: status === "rejected by approver" ? "Superior decision completed" : "Approved by Superior",
-          date: request.ApprovedDate || request.approvedDate || request.submittedAt,
-          actor: request.ApproverName || request.approverName || "Superior"
-        });
-      }
-
-      const entries = [...baselineEntries, ...liveEntries]
-        .filter((entry, index, array) => {
-          const signature = `${entry.key || entry.title}|${entry.date || ""}|${entry.actor || ""}`;
-          return array.findIndex(candidate =>
-            `${candidate.key || candidate.title}|${candidate.date || ""}|${candidate.actor || ""}` === signature
-          ) === index;
-        })
-        .sort((a, b) => new Date(a.date || 0).getTime() - new Date(b.date || 0).getTime());
-
-      return `<div class="user-audit-timeline">${entries.map((entry, index) => `
-        <div class="user-audit-entry ${index === entries.length - 1 ? "current" : ""}">
-          <span class="user-audit-dot"></span>
-          <div>
-            <strong>${esc(entry.title)}</strong>
-            <p>${formatDateTime(entry.date)} · ${esc(entry.actor || "System")}</p>
-            ${entry.remark ? `<small>${esc(entry.remark)}</small>` : ""}
-          </div>
-        </div>
-      `).join("")}</div>`;
     }
 
     function myRequestsHTML() {
@@ -2239,11 +1939,6 @@ function loginViewHTML() {
                       <span>Collection required</span>
                     </div>
                   ` : ""}
-
-                  <details class="user-audit-details">
-                    <summary>View request audit trail</summary>
-                    ${userRequestAuditHTML(r)}
-                  </details>
                 </div>
               </article>`;
             }).join("")}
@@ -2265,7 +1960,6 @@ function loginViewHTML() {
           <button class="admin-tab ${state.adminTab === "dashboard" ? "active" : ""}" data-tab="dashboard">Dashboard</button>
           <button class="admin-tab ${state.adminTab === "requests" ? "active" : ""}" data-tab="requests">${pending ? `(${pending})` : ""} Requests</button>
           <button class="admin-tab ${state.adminTab === "inventory" ? "active" : ""}" data-tab="inventory">Inventory</button>
-          
         </div>
         <div id="admin-content">
           ${state.adminTab === "dashboard" ? dashboardHTML() : state.adminTab === "inventory" ? inventoryHTML() : requestsHTML()}
@@ -2292,19 +1986,11 @@ function loginViewHTML() {
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div class="card">
             <h3 class="text-xs font-bold mb-8">Stock Analysis</h3>
-            
-<div style="height:300px;">
-  <canvas id="stockChart"></canvas>
-</div>
-
+            <div style="height:300px;"><canvas id="stockChart"></canvas></div>
           </div>
           <div class="card">
             <h3 class="text-xs font-bold mb-8">Request Distribution</h3>
-            
-<div style="height:300px;">
-  <canvas id="statusChart"></canvas>
-</div>
-
+            <div style="height:300px;"><canvas id="statusChart"></canvas></div>
           </div>
         </div>
       `;
@@ -2313,7 +1999,8 @@ function loginViewHTML() {
     function statCardHTML(label, value) {
       return `<div class="stat-card"><div class="stat-label">${label}</div><div class="stat-value">${value}</div></div>`;
     }
-function giftFormHTML() {
+
+    function giftFormHTML() {
       return `
         <div class="card mb-8 border-2 border-black bg-white p-6 shadow-sm">
           <h3 class="font-headline text-xs font-bold uppercase tracking-widest mb-6">Add New Inventory Item</h3>
@@ -2342,157 +2029,86 @@ function giftFormHTML() {
     function inventoryHTML() {
       return `
        <div class="flex justify-between items-center mb-12">
-
-  <div class="flex items-center border-b border-black py-2 w-full max-w-xs">
-
-    <span class="mr-3">${ICONS.search}</span>
-
-    <input
-      id="inv-search"
-      placeholder="SEARCH INVENTORY"
-      class="bg-transparent border-none outline-none text-xs font-headline font-bold uppercase tracking-widest w-full"
-      value="${esc(state.inventoryQuery)}"
-    />
-
-  </div>
-
-  <div class="flex items-center gap-3">
-
-      <button
-          id="refresh-inventory"
-          class="btn-ghost sm border-none px-2 flex items-center gap-2 hover:bg-black/5 transition-colors"
-          ${state.isRefreshing ? 'disabled' : ''}
-      >
-          <span class="${state.isRefreshing ? 'spin' : ''}">
-              ${ICONS.refresh}
-          </span>
-
-          <span class="text-[10px] font-bold uppercase tracking-widest">
-              ${state.isRefreshing ? 'Refreshing...' : 'Refresh'}
-          </span>
-      </button>
-
-      <button class="btn-primary sm" id="toggle-gift-form">
-          ${ICONS.plus} New Item
-      </button>
-
-  </div>
-
-</div>
+          <div class="flex items-center border-b border-black py-2 w-full max-w-xs">
+            <span class="mr-3">${ICONS.search}</span>
+            <input
+              id="inv-search"
+              placeholder="SEARCH INVENTORY"
+              class="bg-transparent border-none outline-none text-xs font-headline font-bold uppercase tracking-widest w-full"
+              value="${esc(state.inventoryQuery)}"
+            />
+          </div>
+          <div class="flex items-center gap-3">
+              <button
+                  id="refresh-inventory"
+                  class="btn-ghost sm border-none px-2 flex items-center gap-2 hover:bg-black/5 transition-colors"
+                  ${state.isRefreshing ? 'disabled' : ''}
+              >
+                  <span class="${state.isRefreshing ? 'spin' : ''}">${ICONS.refresh}</span>
+                  <span class="text-[10px] font-bold uppercase tracking-widest">
+                      ${state.isRefreshing ? 'Refreshing...' : 'Refresh'}
+                  </span>
+              </button>
+              <button class="btn-primary sm" id="toggle-gift-form">${ICONS.plus} New Item</button>
+          </div>
+        </div>
         <div id="gift-form-slot">${state.showGiftForm ? giftFormHTML() : ""}</div>
         <div class="relative min-h-[200px]">
-
-  ${state.isRefreshing ? `
-    <div class="absolute inset-0 z-10 bg-white/60 flex items-center justify-center backdrop-blur-[1px]">
-      <div class="flex flex-col items-center gap-4">
-        <span class="spin">${ICONS.refresh}</span>
-        <span class="font-headline text-[9px] font-bold uppercase tracking-widest text-black">
-          Synchronizing with API
-        </span>
-      </div>
-    </div>
-  ` : ''}
-
- <div class="gift-grid">
-${state.gifts
-.filter(g => {
-    const q = state.inventoryQuery.toLowerCase().trim();
-
-    if (!q) return true;
-
-    return (
-        String(g.name || "").toLowerCase().includes(q) ||
-        String(g.category || "").toLowerCase().includes(q) ||
-        String(g.giftID || "").toLowerCase().includes(q)
-    );
-})
-.map(g => `
-          <div class="inventory-card bg-white border border-gray-100 p-4">
-            <div class="gift-card-img">
-  ${g.image
-    ? `<img
-         src="${encodeURI(g.image)}"
-         alt="${esc(g.name)}"
-         loading="lazy"
-         referrerpolicy="no-referrer"
-         onerror="this.onerror=null;this.src='https://via.placeholder.com/400x250?text=No+Image'"
-       />`
-    : ICONS.gift}
-</div>
-            <div class="gift-card-body">
-              <div class="gift-card-top">
-                <strong title="${esc(g.name)}">${esc(g.name)}</strong>
-                ${availableStock(g) <= g.lowStock ? `<span class="low-pill">Low</span>` : ""}
-              </div>
-              <div class="inventory-category text-[10px] uppercase font-bold text-gray-400">${esc(g.category)}</div>
-              <div class="inventory-stock-breakdown">
-                <div><span>Physical</span><strong>${physicalStock(g)}</strong></div>
-                <div><span>Reserved</span><strong>${reservedStock(g)}</strong></div>
-                <div class="available"><span>Available</span><strong>${availableStock(g)}</strong></div>
-              </div>
-              <div class="flex justify-end items-end mt-5">
-                <div class="flex gap-4">
-                  <button class="text-[10px] uppercase font-bold tracking-widest hover:underline" data-edit-gift="${g.id}">Adjust</button>
-                  <button class="text-[10px] uppercase font-bold tracking-widest text-red-500 hover:underline" data-remove-gift="${g.id}">Remove</button>
-                </div>
+          ${state.isRefreshing ? `
+            <div class="absolute inset-0 z-10 bg-white/60 flex items-center justify-center backdrop-blur-[1px]">
+              <div class="flex flex-col items-center gap-4">
+                <span class="spin">${ICONS.refresh}</span>
+                <span class="font-headline text-[9px] font-bold uppercase tracking-widest text-black">Synchronizing with API</span>
               </div>
             </div>
-          </div>`).join("")}
-  </div>
-</div>`;
+          ` : ''}
 
-    }
-
-    function requestAuditHTML(request) {
-      const status = normalizeStatus(request.status);
-      const liveEntries = Array.isArray(state.requestAudit[request.id])
-        ? state.requestAudit[request.id]
-        : [];
-
-      // Baseline events must always remain visible. Previously, the first live
-      // issuance event replaced this baseline array, causing Submitted and
-      // Superior Approval to disappear from the timeline.
-      const baselineEntries = [
-        {
-          key: "submitted",
-          title: "Request submitted",
-          date: request.submittedAt,
-          actor: request.requesterName || "Requester"
-        }
-      ];
-
-      if (status !== "pending approval") {
-        baselineEntries.push({
-          key: "approved",
-          title: "Superior approval completed",
-          date: request.ApprovedDate || request.approvedDate || request.submittedAt,
-          actor: request.ApproverName || request.approverName || "Superior"
-        });
-      }
-
-      // Merge baseline and live events instead of choosing one or the other.
-      const entries = [...baselineEntries, ...liveEntries]
-        .filter((entry, index, array) => {
-          const signature = `${entry.key || entry.title}|${entry.date || ""}|${entry.actor || ""}`;
-          return array.findIndex(candidate =>
-            `${candidate.key || candidate.title}|${candidate.date || ""}|${candidate.actor || ""}` === signature
-          ) === index;
-        })
-        .sort((a, b) => {
-          const aTime = new Date(a.date || 0).getTime();
-          const bTime = new Date(b.date || 0).getTime();
-          return aTime - bTime;
-        });
-
-      return `<div class="workflow-timeline">${entries.map((entry, index) => `
-        <div class="workflow-timeline-item ${index === entries.length - 1 ? "current" : ""}">
-          <span class="workflow-dot"></span>
-          <div>
-            <strong>${esc(entry.title)}</strong>
-            <p>${formatDateTime(entry.date)} · ${esc(entry.actor || "System")}</p>
-            ${entry.remark ? `<small>${esc(entry.remark)}</small>` : ""}
+         <div class="gift-grid">
+            ${state.gifts
+            .filter(g => {
+                const q = state.inventoryQuery.toLowerCase().trim();
+                if (!q) return true;
+                return (
+                    String(g.name || "").toLowerCase().includes(q) ||
+                    String(g.category || "").toLowerCase().includes(q) ||
+                    String(g.giftID || "").toLowerCase().includes(q)
+                );
+            })
+            .map(g => `
+              <div class="inventory-card bg-white border border-gray-100 p-4">
+                <div class="gift-card-img">
+                  ${g.image
+                    ? `<img
+                         src="${encodeURI(g.image)}"
+                         alt="${esc(g.name)}"
+                         loading="lazy"
+                         referrerpolicy="no-referrer"
+                         onerror="this.onerror=null;this.src='https://via.placeholder.com/400x250?text=No+Image'"
+                       />
+                       <span class="img-zoom-badge" data-preview-src="${esc(encodeURI(g.image))}" data-preview-title="${esc(g.name)}">${ICONS.zoom} View Full</span>`
+                    : ICONS.gift}
+                </div>
+                <div class="gift-card-body">
+                  <div class="gift-card-top">
+                    <strong title="${esc(g.name)}">${esc(g.name)}</strong>
+                    ${availableStock(g) <= g.lowStock ? `<span class="low-pill">Low</span>` : ""}
+                  </div>
+                  <div class="inventory-category text-[10px] uppercase font-bold text-gray-400">${esc(g.category)}</div>
+                  <div class="inventory-stock-breakdown">
+                    <div><span>Physical</span><strong>${physicalStock(g)}</strong></div>
+                    <div><span>Reserved</span><strong>${reservedStock(g)}</strong></div>
+                    <div class="available"><span>Available</span><strong>${availableStock(g)}</strong></div>
+                  </div>
+                  <div class="flex justify-end items-end mt-5">
+                    <div class="flex gap-4">
+                      <button class="text-[10px] uppercase font-bold tracking-widest hover:underline" data-edit-gift="${g.id}">Adjust</button>
+                      <button class="text-[10px] uppercase font-bold tracking-widest text-red-500 hover:underline" data-remove-gift="${g.id}">Remove</button>
+                    </div>
+                  </div>
+                </div>
+              </div>`).join("")}
           </div>
-        </div>`).join("")}</div>`;
+        </div>`;
     }
 
     function requestsHTML() {
@@ -2507,7 +2123,6 @@ ${state.gifts
         ["collected","Collected"], ["rejected by approver","Rejected"], ["declined by ccd","Declined"]
       ];
       return `<div>
-        
         <div class="flex items-center justify-between mb-8 border-b border-gray-100 pb-2 gap-4">
           <div class="flex gap-6 overflow-x-auto">${filters.map(([value,label]) => `<button class="text-[10px] uppercase font-bold tracking-widest whitespace-nowrap pb-2 ${state.requestFilter === value ? "text-black border-b-2 border-black" : "text-gray-400"}" data-filter="${value}">${label}</button>`).join("")}</div>
           <button id="refresh-requests" class="btn-ghost sm">Refresh</button>
@@ -2534,12 +2149,8 @@ ${state.gifts
                 "partially collected"
               ].includes(status);
               const collectedStage = ["collected", "partially collected"].includes(status);
-              const readyValue = readyStage
-                ? Number(item.ReadyQty ?? item.IssueQty ?? 0)
-                : "NA";
-              const collectedValue = collectedStage
-                ? Number(item.CollectedQty ?? 0)
-                : "NA";
+              const readyValue = readyStage ? Number(item.ReadyQty ?? item.IssueQty ?? 0) : "NA";
+              const collectedValue = collectedStage ? Number(item.CollectedQty ?? 0) : "NA";
               return `<div class="workflow-item-row">
                 <strong>${esc(item.GiftName || item.GiftID || "Gift item")}</strong>
                 <span>Requested <b>${requested}</b></span>
@@ -2547,7 +2158,6 @@ ${state.gifts
                 <span>Collected <b class="${collectedStage ? "" : "quantity-na"}">${collectedValue}</b></span>
               </div>`;
             }).join("") || `<p class="text-sm text-gray-400">No item details available.</p>`}</div>
-            <details class="workflow-details"><summary>View audit trail</summary>${requestAuditHTML(r)}</details>
             <div class="workflow-actions">
               ${status === "pending approval" ? `<span class="workflow-wait">Awaiting Superior approval in Microsoft Teams</span>` : ""}
               ${status === "approved" ? `<button class="btn-primary sm" data-prepare-request="${r.id}">Prepare for Collection</button><button class="btn-ghost sm danger" data-ccd-decline="${r.id}">Decline</button>` : ""}
@@ -2710,7 +2320,7 @@ ${state.gifts
             method: "POST",
             headers: { "Content-Type": "application/json", "Accept": "application/json" },
             body: JSON.stringify({
-              itemId: Number(gift.sharepointId || gift.id), // Use SharePoint numeric row ID
+              itemId: Number(gift.sharepointId || gift.id),
               giftID: String(gift.giftID || "G001"),
               giftName: name,
               category: category,
@@ -2887,6 +2497,15 @@ ${state.gifts
       const logout = document.getElementById("global-logout");
       if (logout) logout.onclick = logoutPortal;
 
+      // Bind full image hover/click preview triggers
+      document.querySelectorAll("[data-preview-src]").forEach(badge => {
+        badge.onclick = (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          openImagePreview(badge.dataset.previewSrc, badge.dataset.previewTitle);
+        };
+      });
+
       if (!state.authed || state.view === "login") bindLoginEvents();
       if (state.role === "user" && state.userTab === "new") bindRequestEvents();
       if (state.role === "admin" && state.view === "admin") bindAdminEvents();
@@ -2902,8 +2521,6 @@ ${state.gifts
 
       if (LOCAL_TEST_MODE) {
         sessionStorage.clear();
-        // A clean reload avoids stale event handlers or pending async renders
-        // from the previous User/Admin session.
         window.location.reload();
         return;
       }
@@ -2945,31 +2562,20 @@ ${state.gifts
         };
       });
 
-      // Sync state whenever any quantity input changes
-   document.querySelectorAll("[data-qty-gift]").forEach(input => {
-
-    const gid = input.dataset.qtyGift;
-
-    input.addEventListener("input", function () {
-
-        const qty = parseInt(this.value) || 0;
-
-        if (qty > 0) {
-            state.selectedGifts[gid] = qty;
-        } else {
-            delete state.selectedGifts[gid];
-        }
-
-        console.log("Selected Gifts:", state.selectedGifts);
-
-        refreshRequestUI();
-    });
-
-});
+      document.querySelectorAll("[data-qty-gift]").forEach(input => {
+        const gid = input.dataset.qtyGift;
+        input.addEventListener("input", function () {
+            const qty = parseInt(this.value) || 0;
+            if (qty > 0) {
+                state.selectedGifts[gid] = qty;
+            } else {
+                delete state.selectedGifts[gid];
+            }
+            refreshRequestUI();
+        });
+      });
 
       function refreshRequestUI() {
-        console.log("Refresh UI Triggered");
-console.log(state.selectedGifts);
         const summaryContainer = document.getElementById("order-summary-container");
         const selectedEntries = Object.entries(state.selectedGifts).filter(([_, qty]) => (parseInt(qty) || 0) > 0);
         
@@ -3009,7 +2615,6 @@ console.log(state.selectedGifts);
         ev.preventDefault();
         const fd = new FormData(form);
         
-        // Harvest quantities directly from DOM inputs to ensure 100% reliability
         const finalSelected = {};
         document.querySelectorAll("[data-qty-gift]").forEach(input => {
           const val = parseInt(input.value) || 0;
@@ -3097,23 +2702,18 @@ console.log(state.selectedGifts);
       confirmBtn.innerHTML = `<span class="spin">${ICONS.refresh}</span> PROCESSING...`;
 
       try {
-        console.log("Submitting");
-console.log(state.currentRequestData);
+        const response = await fetch(
+          CREATE_REQUEST_API,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ ...state.currentRequestData, selectedItems: undefined })
+          }
+        );
 
-const response = await fetch(
-  CREATE_REQUEST_API,
-  {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify({ ...state.currentRequestData, selectedItems: undefined })
-  }
-);
-
-if (!response.ok) {
-  throw new Error("Failed to submit request");
-}
+        if (!response.ok) {
+          throw new Error("Failed to submit request");
+        }
         
         modalRoot.innerHTML = `
           <div class="card w-full max-w-md text-center py-12 shadow-2xl animate-in fade-in zoom-in duration-200">
@@ -3189,94 +2789,35 @@ function bindLoginEvents() {
           render();
         };
       });
-      document.querySelectorAll("[data-edit-gift]")
-.forEach(btn => {
-
-    btn.onclick = () => {
-
-        const giftId =
-            btn.dataset.editGift;
-
-        openEditGiftModal(giftId);
-
-    };
-
-});
+      document.querySelectorAll("[data-edit-gift]").forEach(btn => {
+        btn.onclick = () => {
+          openEditGiftModal(btn.dataset.editGift);
+        };
+      });
 
       const adminLogout = document.getElementById("logout-btn");
       if (adminLogout) adminLogout.onclick = logoutPortal;
-      /* legacy logout disabled
-async () => {
-
-    // Full sign-out: end both the app session and the Microsoft session,
-    // via logoutRedirect() (same redirect approach as login — no popup,
-    // so no COOP/bridge issue here either). This navigates away to
-    // Microsoft's sign-out page and back, so nothing after the call runs
-    // in the success case.
-
-localStorage.removeItem("msUser");
-
-sessionStorage.clear();
-
-state.authed = false;
-state.view = "request";
-
-try {
-    await msalReady;
-
-    const account =
-        msalInstance.getActiveAccount() ||
-        msalInstance.getAllAccounts()[0];
-
-    await msalInstance.logoutRedirect({
-        account
-    });
-
-} catch (e) {
-
-    console.error("Logout error:", e);
-
-    state.view = "request";
-    render();
-}
-
-*/
       
-  if (state.adminTab === "inventory") {
-
-    const search = document.getElementById("inv-search");
-
-    search.oninput = (e) => {
-    state.inventoryQuery = e.target.value;
-    render();
-};
-
-    const refreshInventoryBtn =
-        document.getElementById("refresh-inventory");
-
-    if (refreshInventoryBtn) {
-        refreshInventoryBtn.onclick = () => {
-            loadAll();
+      if (state.adminTab === "inventory") {
+        const search = document.getElementById("inv-search");
+        search.oninput = (e) => {
+          state.inventoryQuery = e.target.value;
+          render();
         };
-    }
 
-    // NEW ITEM BUTTON
-    const newItemBtn =
-        document.getElementById("toggle-gift-form");
+        const refreshInventoryBtn = document.getElementById("refresh-inventory");
+        if (refreshInventoryBtn) {
+          refreshInventoryBtn.onclick = () => { loadAll(); };
+        }
 
-    if(newItemBtn){
-
-        newItemBtn.onclick = () => {
-
-            state.showGiftForm =
-                !state.showGiftForm;
-
+        const newItemBtn = document.getElementById("toggle-gift-form");
+        if (newItemBtn) {
+          newItemBtn.onclick = () => {
+            state.showGiftForm = !state.showGiftForm;
             render();
+          };
+        }
 
-        };
-
-    }
-// Cancel button inside the New Item form
         const cancelNewGiftBtn = document.getElementById("cancel-new-gift");
         if (cancelNewGiftBtn) {
           cancelNewGiftBtn.onclick = () => {
@@ -3285,7 +2826,6 @@ try {
           };
         }
 
-        // Submit action for the New Item form
         const newGiftForm = document.getElementById("new-gift-form");
         if (newGiftForm) {
           newGiftForm.onsubmit = async (e) => {
@@ -3321,7 +2861,6 @@ try {
               submitBtn.innerHTML = `<span class="spin">${ICONS.refresh}</span> SAVING...`;
             }
 
-            // Generate sequential GiftID (G001, G002, etc.) automatically
             const maxNum = state.gifts.reduce((max, g) => {
               const match = String(g.giftID || "").match(/G(\d+)/i);
               return match ? Math.max(max, parseInt(match[1], 10)) : max;
@@ -3338,7 +2877,7 @@ try {
                   category,
                   stockQty,
                   lowStockQty,
-                  imageFileName: fileName, // Must match the token expected by Power Automate
+                  imageFileName: fileName,
                   imageBase64: imageBase64
                 })
               });
@@ -3355,81 +2894,57 @@ try {
             }
           };
         }
-    // ADJUST BUTTON
-    document.querySelectorAll("[data-edit-gift]")
-    .forEach(btn => {
 
-        btn.onclick = () => {
+        document.querySelectorAll("[data-remove-gift]").forEach(btn => {
+          btn.onclick = async () => {
+            if (confirm("Are you sure you want to remove this inventory item?")) {
+              const giftId = btn.dataset.removeGift;
+              const gift = state.gifts.find(g => String(g.id) === String(giftId));
 
-            openEditGiftModal(
-                btn.dataset.editGift
-            );
+              const removeBtn = btn;
+              removeBtn.disabled = true;
+              removeBtn.textContent = "REMOVING...";
 
-        };
-
-    });
-
- // REMOVE BUTTON
-    document.querySelectorAll("[data-remove-gift]").forEach(btn => {
-      btn.onclick = async () => {
-        if (confirm("Are you sure you want to remove this inventory item?")) {
-          const giftId = btn.dataset.removeGift;
-          const gift = state.gifts.find(g => String(g.id) === String(giftId));
-
-          const removeBtn = btn;
-          removeBtn.disabled = true;
-          removeBtn.textContent = "REMOVING...";
-
-          try {
-            const response = await fetch(DELETE_INVENTORY_API, {
-              method: "POST",
-              headers: { "Content-Type": "application/json", "Accept": "application/json" },
-              body: JSON.stringify({
-                itemId: Number(gift?.id || giftId)
-              })
-            });
-            await readFlowResponse(response, "Failed to delete inventory item");
-            notify("Inventory item removed successfully");
-            await loadAll();
-          } catch (error) {
-            removeBtn.disabled = false;
-            removeBtn.textContent = "REMOVE";
-            notify(error.message || "Failed to remove item", "error");
-          }
-        }
-      };
-    });
-
-}
+              try {
+                const response = await fetch(DELETE_INVENTORY_API, {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json", "Accept": "application/json" },
+                  body: JSON.stringify({
+                    itemId: Number(gift?.id || giftId)
+                  })
+                });
+                await readFlowResponse(response, "Failed to delete inventory item");
+                notify("Inventory item removed successfully");
+                await loadAll();
+              } catch (error) {
+                removeBtn.disabled = false;
+                removeBtn.textContent = "REMOVE";
+                notify(error.message || "Failed to remove item", "error");
+              }
+            }
+          };
+        });
+      }
 
       if (state.adminTab === "requests") {
         const refreshBtn = document.getElementById("refresh-requests");
-        if (refreshBtn) {
-          refreshBtn.onclick = () => loadAll();
-        }
+        if (refreshBtn) refreshBtn.onclick = () => loadAll();
         document.querySelectorAll("[data-filter]").forEach(btn => {
           btn.onclick = () => { state.requestFilter = btn.dataset.filter; render(); };
         });
-          // Approval is controlled only by the Microsoft Teams Approval flow.
-          // CCD has no approve action in the portal.
-          document.querySelectorAll("[data-issue]").forEach(btn => {
-            btn.onclick = () => issueGiftRequest(btn.dataset.issue);
-          });
-          document.querySelectorAll("[data-ccd-decline]").forEach(btn => {
-            btn.onclick = () => declineGiftRequest(btn.dataset.ccdDecline);
-          });
-          document.querySelectorAll("[data-prepare-request]").forEach(btn => {
-            btn.onclick = () => openPrepareModal(btn.dataset.prepareRequest);
-          });
-          document.querySelectorAll("[data-collect-request]").forEach(btn => {
-            btn.onclick = () => openCollectionModal(btn.dataset.collectRequest);
-          });
-
+        document.querySelectorAll("[data-ccd-decline]").forEach(btn => {
+          btn.onclick = () => declineGiftRequest(btn.dataset.ccdDecline);
+        });
+        document.querySelectorAll("[data-prepare-request]").forEach(btn => {
+          btn.onclick = () => openPrepareModal(btn.dataset.prepareRequest);
+        });
+        document.querySelectorAll("[data-collect-request]").forEach(btn => {
+          btn.onclick = () => openCollectionModal(btn.dataset.collectRequest);
+        });
       }
     }
 
 function renderCharts() {
-
   if (typeof Chart === "undefined") {
     console.error("Chart.js not loaded");
     return;
@@ -3439,7 +2954,6 @@ function renderCharts() {
   Chart.getChart("statusChart")?.destroy();
 
   const stockCtx = document.getElementById("stockChart");
-
   if (stockCtx && state.gifts.length > 0) {
     new Chart(stockCtx, {
       type: "bar",
@@ -3455,20 +2969,14 @@ function renderCharts() {
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        plugins: {
-          legend: { display: false }
-        },
-        scales: {
-          y: { beginAtZero: true }
-        }
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true } }
       }
     });
   }
 
   const statusCtx = document.getElementById("statusChart");
-
   if (statusCtx) {
-
     const counts = {
       pending: 0,
       approved: 0,
@@ -3479,7 +2987,6 @@ function renderCharts() {
 
     state.requests.forEach(request => {
       const status = normalizeStatus(request.status);
-
       if (status === "pending approval") counts.pending += 1;
       else if (status === "approved") counts.approved += 1;
       else if (status === "collected") counts.collected += 1;
@@ -3492,34 +2999,17 @@ function renderCharts() {
       data: {
         labels: ["pending", "approved", "collected", "rejected", "declined"],
         datasets: [{
-          data: [
-            counts.pending,
-            counts.approved,
-            counts.collected,
-            counts.rejected,
-            counts.declined
-          ],
-          backgroundColor: [
-            "#C89B3C",
-            "#4E8C08",
-            "#113756",
-            "#ba1a1a",
-            "#7f3948"
-          ]
+          data: [counts.pending, counts.approved, counts.collected, counts.rejected, counts.declined],
+          backgroundColor: ["#C89B3C", "#4E8C08", "#113756", "#ba1a1a", "#7f3948"]
         }]
       },
       options: {
         responsive: true,
         maintainAspectRatio: false,
         cutout: "70%",
-        plugins: {
-          legend: {
-            position: "bottom"
-          }
-        }
+        plugins: { legend: { position: "bottom" } }
       }
     });
-
   }
 }
 
@@ -3531,7 +3021,6 @@ window.addEventListener("unhandledrejection", (event) => {
 });
 
 if (LOCAL_TEST_MODE) {
-  // Always show the front page first during local testing.
   localStorage.removeItem("portalSession");
   localStorage.removeItem("msUser");
   sessionStorage.removeItem("pendingLoginRole");
