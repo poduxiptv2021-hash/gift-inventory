@@ -1509,10 +1509,16 @@ const ALLOWED_USERS = [
           }
         }
 
-        const requests = Array.isArray(data?.requests) ? data.requests : [];
-        const items = Array.isArray(data?.items) ? data.items : [];
+        // Support direct arrays and Power Automate/SharePoint { value: [] } outputs.
+        const toArray = (value) => {
+          if (Array.isArray(value)) return value;
+          if (Array.isArray(value?.value)) return value.value;
+          return [];
+        };
+        const requests = toArray(data?.requests);
+        const items = toArray(data?.items);
 
-        if (!Array.isArray(data?.requests)) {
+        if (!Array.isArray(data?.requests) && !Array.isArray(data?.requests?.value)) {
           throw new Error("Get Requests response does not contain a requests array");
         }
 
@@ -1530,16 +1536,26 @@ const ALLOWED_USERS = [
           submittedAt: req.Created || req.Modified,
           collectionDateTime: req.CollectionDateTime || "",
           collectedBy: req.CollectedBy || "",
-          items: items.filter(item =>
-            String(item.RequestID) === String(req.ID ?? req.ItemInternalId)
-          ).map(item => ({
+          items: items.filter(item => {
+            const itemRequestId = item.RequestID?.Id
+              ?? item.RequestID?.ID
+              ?? item.RequestID
+              ?? item.RequestId
+              ?? item.requestId;
+            const requestId = req.ID ?? req.ItemInternalId ?? req.id;
+            return String(itemRequestId ?? "").trim() === String(requestId ?? "").trim();
+          }).map(item => {
+            const requestedQty = Number(item.RequestedQty ?? item.Quantity ?? item.Qty ?? 0);
+            return {
               ...item,
               id: item.ID ?? item.ItemInternalId,
-              RequestedQty: Number(item.RequestedQty ?? item.Quantity ?? item.Qty ?? 0),
+              RequestedQty: requestedQty,
+              Quantity: requestedQty,
               ReadyQty: Number(item.ReadyQty ?? item.IssueQty ?? 0),
               CollectedQty: Number(item.CollectedQty ?? 0),
               CCDRemark: item.CCDRemark ?? item.CCDIssueRemark ?? ""
-            }))
+            };
+          })
         }));
       } catch(e) {
         console.error("Get Requests error:", e);
@@ -1890,7 +1906,10 @@ function loginViewHTML() {
             ${mine.map((r, index) => {
               const meta = getStatusMeta(r.status);
               const items = Array.isArray(r.items) ? r.items : [];
-              const totalUnits = items.reduce((sum, item) => sum + Number(item.Quantity || item.Qty || 0), 0);
+              const totalUnits = items.reduce(
+                (sum, item) => sum + Number(item.RequestedQty ?? item.Quantity ?? item.Qty ?? 0),
+                0
+              );
               return `<article class="my-request-record ${statusClass(r.status)}">
                 <div class="my-request-rail" aria-hidden="true"></div>
                 <div class="my-request-main">
@@ -1931,7 +1950,7 @@ function loginViewHTML() {
                       ${items.length ? items.map(item => `
                         <div class="my-request-item">
                           <span>${esc(item.GiftName || item.GiftID || "Gift item")}</span>
-                          <strong>${esc(item.Quantity || item.Qty || 0)}</strong>
+                          <strong>${esc(item.RequestedQty ?? item.Quantity ?? item.Qty ?? 0)}</strong>
                         </div>
                       `).join("") : `<p class="my-request-empty-items">Item details are not available.</p>`}
                     </div>
